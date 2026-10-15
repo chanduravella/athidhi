@@ -1,0 +1,18 @@
+server:
+  port: 8082
+  servlet:
+    context-path: /athidhi
+
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/athidhi
+    username: postgres
+    password: '0000'
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    show-sql: true
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
