@@ -8,4 +8,5 @@ import org.mapstruct.Mapper;
 public interface UserMapper {
 
     User toEntity(UserRequest userRequest);
+    UserRequest toEntity(User user);
 }

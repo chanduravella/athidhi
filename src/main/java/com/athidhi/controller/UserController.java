@@ -30,7 +30,8 @@ public class UserController {
     }
 
     @GetMapping(path = "/getUserById/{id}")
-    public ResponseEntity<User> getUserById(@PathVariable String id){
+    public ResponseEntity<UserRequest> getUserById(@PathVariable String id){
+        logger.info("Request received to get User by Id");
         return new ResponseEntity<>(userService.getUserById(id), HttpStatus.OK);
     }
 }

@@ -19,20 +19,18 @@ public class UserService {
     private final UserRepository userRepository;
     private final UserMapper userMapper;
 
-    public void saveUser(UserRequest userRequest){
-        try {
-            logger.info("Saving user to database");
-            userRepository.save(userMapper.toEntity(userRequest));
-            logger.info("User saved to DB successfully");
-            logger.debug("User saved to DB successfully with details {}", userMapper.toEntity(userRequest));
-        }
-//        catch (Exception e){
-//            throw new RuntimeException("Error occurred while saving user to DB. Message: {}, Cause: {}, Stack: {}", e.getMessage(), e.getCause(), e.getStackTrace());
-//        }
+    public void saveUser(UserRequest userRequest) {
+
+        logger.info("Saving user to database");
+        userRepository.save(userMapper.toEntity(userRequest));
+        logger.info("User saved to DB successfully");
+        logger.debug("User saved to DB successfully with details {}", userMapper.toEntity(userRequest));
+
     }
 
-    public User getUserById(String id){
-        return userRepository.getReferenceById(id);
+    public UserRequest getUserById(String id){
+        User user = userRepository.getReferenceById(id);
+        return userMapper.toEntity(user);
     }
 
 
