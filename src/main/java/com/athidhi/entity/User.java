@@ -19,8 +19,8 @@ public class User {
     @ManyToMany(cascade = CascadeType.PERSIST)
     @JoinTable(
             name = "user_hostel",
-            joinColumns = @JoinColumn(name = "hostel_id"),
-            inverseJoinColumns = @JoinColumn(name = "user_id")
+            joinColumns = @JoinColumn(name = "user_id"),
+            inverseJoinColumns = @JoinColumn(name = "hostel_id")
 
     )
     private List<Hostel> hostels;

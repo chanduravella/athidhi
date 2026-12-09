@@ -2,6 +2,7 @@ package com.athidhi.service;
 
 import com.athidhi.controller.UserController;
 import com.athidhi.entity.User;
+import com.athidhi.exception.UserNotFoundException;
 import com.athidhi.mapper.UserMapper;
 import com.athidhi.model.UserRequest;
 import com.athidhi.repository.UserRepository;
@@ -28,9 +29,14 @@ public class UserService {
 
     }
 
-    public UserRequest getUserById(String id){
-        User user = userRepository.getReferenceById(id);
-        return userMapper.toEntity(user);
+    public UserRequest getUserById(Long id) throws UserNotFoundException {
+        try{
+            User user = userRepository.findBy(id);
+            return userMapper.toEntity(user);
+        } catch (Exception e) {
+            logger.error("Error occurred while fetching user by ID: {}", id, e);
+            throw new UserNotFoundException("User not found");
+        }
     }
 
 
